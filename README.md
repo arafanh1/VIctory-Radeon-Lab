@@ -1,6 +1,6 @@
 # VIctory Radeon Lab
 
-**An experimental Xbox Series compatibility-layer fork, developed by [arafanh](https://github.com/arafanh1) with ChatGPT.**
+**An experimental Xbox Series compatibility-layer fork, developed by [arafanh](https://github.com/arafanh1).**
 
 This is a work in progress focused on improving cutscene rendering, texture stability and performance on Radeon hardware. It is based on community VIctory work; it is not an official PC port. There are no game files, game-derived shader binaries, screenshots, saves, caches, proprietary runtime DLLs, or prebuilt executables in this repository.
 
@@ -23,6 +23,7 @@ Reported GPU memory budget is managed by Windows and varies with system load; it
 - A separate community renderer baseline and a Windows 10 Direct3D Agility initialization change, tested to get past root-signature rejection on the test PC.
 - A compact colored F3 performance panel showing measured frame time, FPS, VRAM budget and usage, process memory and submission/copy timings. GPU time is an estimate from the layer, not a hardware utilization reading.
 - Source-level switches for experimenting with texture residency, mip levels, synchronization and CPU/GPU work. Settings are experimental; compare matching scenes and do not assume an FPS improvement.
+- A texture-update queue safeguard adapted from DexNom/VIctory: on overflow it requests a full tracked-texture rescan instead of dropping older updates. Its focused unit test passes; it has not been shown to fix the observed flicker in-game.
 
 ### Known problems
 
@@ -62,7 +63,7 @@ Run `powershell -ExecutionPolicy Bypass -File scripts/enable-auto-push.ps1` afte
 
 ## Credits and license
 
-Project experiments and presentation: **[arafanh](https://github.com/arafanh1) with ChatGPT**.
+Project experiments and presentation: **[arafanh](https://github.com/arafanh1)**.
 
 This snapshot is based on [Dathinel/victory-4gb](https://github.com/Dathinel/victory-4gb) commit `b72f3bd9476f745587a674ba5729516137eb1e89`, a community continuation of VIctory. It incorporates an Agility initialization approach from [Belobug/VIctory-Belobug-AMD](https://github.com/Belobug/VIctory-Belobug-AMD). We also study [DexNom/VIctory](https://github.com/DexNom/VIctory) and [VIctory-NVIDIA](https://github.com/trustno1-coder/VIctory-NVIDIA); their results and code are their authors' work. See [the upstream README](README.upstream.md) for its original credits.
 

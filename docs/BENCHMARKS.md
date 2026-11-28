@@ -1,6 +1,6 @@
 # Benchmark and visual notes
 
-Experiments by **arafanh with ChatGPT**. Results are from a single RX 6600 / Ryzen 7 5700X / approximately 24 GB RAM system on Windows 10, using Series S 720p output and render scale 0.5. Results are exploratory, not a claim of full-game compatibility.
+Experiments by **arafanh**. Results are from a single RX 6600 / Ryzen 7 5700X / approximately 24 GB RAM system on Windows 10, using Series S 720p output and render scale 0.5. Results are exploratory, not a claim of full-game compatibility.
 
 ## Method
 
@@ -19,3 +19,9 @@ A short run with on-demand texture residency showed a visibly mottled white face
 - Investigate CPU snapshots, GPU-to-CPU copy-back and available system memory.
 - Trace texture ownership, mip residency and publication order before changing scene visibility.
 - Verify actual game progress, stability and visual quality before advertising performance.
+
+## GPU buffer capacity exploratory comparison
+
+Two short runs used byte-identical copied saves, on-demand texture levels disabled, and the same isolated build; the card-buffer cap changed from 256 to 512 MiB. In the first 180 seconds at 2,500–4,800 draws per frame, the 256 MiB run had 12 samples with medians of 3.0 FPS, 329.9 ms per frame and 88.8 ms copy-back. The 512 MiB run had 13 samples with medians of 6.4 FPS, 157.0 ms per frame and 44.6 ms copy-back. A repeat 512 MiB run from another identical save copy produced 11 samples with medians of 5.9 FPS, 168.1 ms per frame and 41.2 ms copy-back. The reverse-order 256 MiB repeat remains pending. The small samples were not camera-matched and caches may have differed, so this is a lead to repeat, not a proven performance gain or a stable preset. System memory fell below 1 GiB free in a 512 MiB run.
+
+The DexNom-derived remap-queue overflow safeguard passed a focused unit test, including an all-slots rescan check. Its effect on real flicker and performance is not yet verified.
