@@ -511,7 +511,15 @@ pub(crate) unsafe fn texture(
     // (the top mip is 64 KiB at most): 64 KiB each otherwise.
     // SAFETY: the caller's description.
     let mut d = unsafe { *desc };
-    d.Alignment = u64::from(D3D12_SMALL_RESOURCE_PLACEMENT_ALIGNMENT);
+    // Optional 64 KiB placement, following PSNBenchmark/VIctory-RTX3050;
+    // the existing 4 KiB behavior stays the default.
+    static SMALL: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    let small = *SMALL.get_or_init(|| {
+        let on = std::env::var_os("VICTORY_POOL_SMALL").is_none_or(|v| v != "0");
+        tracing::info!(small_placement = on, "texture pool alignment mode (VICTORY_POOL_SMALL)");
+        on
+    });
+    d.Alignment = if small { u64::from(D3D12_SMALL_RESOURCE_PLACEMENT_ALIGNMENT) } else { 0 };
     // SAFETY: plain queries.
     let mut info = unsafe { device.GetResourceAllocationInfo(0, &[d]) };
     if info.SizeInBytes == u64::MAX || info.Alignment != d.Alignment {
