@@ -1,6 +1,6 @@
 # VIctory Radeon Lab
 
-**An experimental Xbox Series compatibility-layer fork, developed by arafanh with ChatGPT.**
+**An experimental Xbox Series compatibility-layer fork, developed by [arafanh](https://github.com/arafanh1) with ChatGPT.**
 
 This is a work in progress focused on improving cutscene rendering, texture stability and performance on Radeon hardware. It is based on community VIctory work; it is not an official PC port. There are no game files, game-derived shader binaries, screenshots, saves, caches, proprietary runtime DLLs, or prebuilt executables in this repository.
 
@@ -52,6 +52,8 @@ These small differences need repeated, scene-matched tests before any option can
 5. Supply a compatible Direct3D 12 Agility runtime and shader compiler libraries from a source you are permitted to use. The Windows 10 initialization looks for `D3D12/D3D12Core.dll` next to the executable or the directory named by `VICTORY_D3D12_DIR`.
 6. Review the upstream launch scripts and configure your own paths before running. Set `VICTORY_PANEL=1` to show the panel; F3 toggles it when the game window is focused.
 
+GitHub Actions checks the source asset policy only; it does not run a full runtime build because the external format tables are not distributed.
+
 Build instructions describe the current experimental tree; they are not a guarantee that another PC or driver will work. Never upload your game, game-derived assets, saves, logs containing private paths, API keys, or personal credentials.
 
 ## GitHub updates
@@ -60,7 +62,7 @@ Run `powershell -ExecutionPolicy Bypass -File scripts/enable-auto-push.ps1` afte
 
 ## Credits and license
 
-Project experiments and presentation: **arafanh with ChatGPT**.
+Project experiments and presentation: **[arafanh](https://github.com/arafanh1) with ChatGPT**.
 
 This snapshot is based on [Dathinel/victory-4gb](https://github.com/Dathinel/victory-4gb) commit `b72f3bd9476f745587a674ba5729516137eb1e89`, a community continuation of VIctory. It incorporates an Agility initialization approach from [Belobug/VIctory-Belobug-AMD](https://github.com/Belobug/VIctory-Belobug-AMD). We also study [DexNom/VIctory](https://github.com/DexNom/VIctory) and [VIctory-NVIDIA](https://github.com/trustno1-coder/VIctory-NVIDIA); their results and code are their authors' work. See [the upstream README](README.upstream.md) for its original credits.
 
