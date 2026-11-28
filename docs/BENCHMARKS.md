@@ -31,3 +31,9 @@ The DexNom-derived remap-queue overflow safeguard passed a focused unit test, in
 The texture queue preserves a newer retry deadline when a texture was previously held for lack of GPU memory. This is adapted from Dathinel/victory-4gb commit `2fed54b`, which credits the fxceless, TaynanGT, and DoubleGhosty lineage. Two focused tests pass. A short Radeon startup run ended at the system-memory cutoff before the heavy scene; the effect on real missing textures and FPS remains unverified.
 
 `VICTORY_POOL_SMALL=0` opts into 64 KiB texture placement, following the switch in PSNBenchmark/VIctory-RTX3050. The default remains the existing 4 KiB placement where supported. The linked project reports possible AMD faults associated with 4 KiB placement but does not establish a cause; 64 KiB can use more VRAM. A short activation test did not reach the heavy scene, so neither visual correctness nor stability has been verified.
+
+## Pipeline warmup and visibility trace
+
+Using the same RX 6600 profile, an isolated copy of the cache and the branded executable, a prewarm of 2,826 pipelines previously drawn completed with no reported worker failures. The branded startup test read 1,864 shader translations from cache with no misses, but a pre-warmup run also had zero misses; no gameplay speedup has been established. Both scene tests ended at the available-RAM safety threshold, before representative sustained gameplay measurements.
+
+One opening world frame submitted tree, grass, prop, meshlet and depth-pyramid occlusion passes, alongside 3,460 main-pass draws. This establishes that culling-related work was submitted, not whether its outputs or visibility distances are correct. The traced run has extra diagnostic overhead and is not an FPS benchmark.
