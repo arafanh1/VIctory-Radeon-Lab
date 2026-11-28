@@ -1,0 +1,8 @@
+#!/bin/sh
+# Push only this branch after a successful commit when it has an upstream.
+if git rev-parse --abbrev-ref --symbolic-full-name '@{upstream}' >/dev/null 2>&1; then
+    GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=Never git -c push.default=simple push ||
+        printf '%s\n' 'Automatic push failed; the commit remains saved locally.' >&2
+else
+    printf '%s\n' 'No upstream configured yet; commit is saved locally.' >&2
+fi
