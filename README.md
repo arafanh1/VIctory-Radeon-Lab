@@ -1,8 +1,10 @@
 # VIctory Radeon Lab
 
+> **Development has stopped due to personal reasons.** This repository remains available as a record of the project.
+
 **An experimental Xbox Series compatibility-layer fork, developed by [arafanh](https://github.com/arafanh1).**
 
-This is a work in progress focused on improving cutscene rendering, texture stability and performance on Radeon hardware. It is based on community VIctory work; it is not an official PC port. There are no game files, game-derived shader binaries, screenshots, saves, caches, proprietary runtime DLLs, or prebuilt executables in this repository.
+This was an experimental project focused on improving cutscene rendering, texture stability and performance on Radeon hardware. It is based on community VIctory work; it is not an official PC port. There are no game files, game-derived shader binaries, screenshots, saves, caches, proprietary runtime DLLs, or prebuilt executables in this repository.
 
 > **Current status:** the 60 FPS goal has not been reached. Visual corruption and severe stutter remain. This repository is for experiments and reproducible measurements, not a claim that the complete game is playable or stable.
 
